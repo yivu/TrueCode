@@ -1,0 +1,31 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/ApiGateway/">
+    <Project Path="src/ApiGateway/TrueCode.ApiGateway/TrueCode.ApiGateway.csproj" />
+  </Folder>
+  <Folder Name="/src/CurrencyWorker/">
+    <Project Path="src/CurrencyWorker/TrueCode.CurrencyWorker/TrueCode.CurrencyWorker.csproj" />
+  </Folder>
+  <Folder Name="/src/FinanceService/">
+    <Project Path="src/FinanceService/TrueCode.FinanceService.Api/TrueCode.FinanceService.Api.csproj" />
+    <Project Path="src/FinanceService/TrueCode.FinanceService.Application/TrueCode.FinanceService.Application.csproj" />
+    <Project Path="src/FinanceService/TrueCode.FinanceService.Domain/TrueCode.FinanceService.Domain.csproj" />
+    <Project Path="src/FinanceService/TrueCode.FinanceService.Infrastructure/TrueCode.FinanceService.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/MigrationService/">
+    <Project Path="src/MigrationService/TrueCode.MigrationService/TrueCode.MigrationService.csproj" />
+  </Folder>
+  <Folder Name="/src/Shared/">
+    <Project Path="src/Shared/TrueCode.Shared/TrueCode.Shared.csproj" />
+  </Folder>
+  <Folder Name="/src/UserService/">
+    <Project Path="src/UserService/TrueCode.UserService.Api/TrueCode.UserService.Api.csproj" />
+    <Project Path="src/UserService/TrueCode.UserService.Application/TrueCode.UserService.Application.csproj" />
+    <Project Path="src/UserService/TrueCode.UserService.Domain/TrueCode.UserService.Domain.csproj" />
+    <Project Path="src/UserService/TrueCode.UserService.Infrastructure/TrueCode.UserService.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TrueCode.FinanceService.Tests/TrueCode.FinanceService.Tests.csproj" />
+    <Project Path="tests/TrueCode.UserService.Tests/TrueCode.UserService.Tests.csproj" />
+  </Folder>
+</Solution>

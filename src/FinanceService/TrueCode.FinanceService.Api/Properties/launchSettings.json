@@ -1,0 +1,13 @@
+{
+  "profiles": {
+    "TrueCode.FinanceService.Api": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "launchUrl": "swagger",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "https://localhost:9554;http://localhost:9555"
+    }
+  }
+}

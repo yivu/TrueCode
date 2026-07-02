@@ -14,6 +14,9 @@ public static class DependencyInjection
         services.AddDbContext<FinanceDbContext>(opts =>
             opts.UseNpgsql(configuration.GetConnectionString("DefaultConnection")));
 
+        services.AddStackExchangeRedisCache(opts =>
+            opts.Configuration = configuration.GetConnectionString("Redis"));
+
         services.AddScoped<ICurrencyRepository, CurrencyRepository>();
         services.AddScoped<IUserFavoriteRepository, UserFavoriteRepository>();
 

@@ -1,4 +1,6 @@
 using FluentAssertions;
+using Microsoft.Extensions.Caching.Distributed;
+using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Options;
 using NUnit.Framework;
 using TrueCode.Shared.Settings;
@@ -21,7 +23,7 @@ public class JwtTokenServiceTests
             Audience = "TrueCode",
             ExpirationMinutes = 60
         };
-        _service = new JwtTokenService(Options.Create(settings));
+        _service = new JwtTokenService(Options.Create(settings), new MemoryDistributedCache(Options.Create(new MemoryDistributedCacheOptions())));
     }
 
     [Test]
@@ -52,51 +54,51 @@ public class JwtTokenServiceTests
     }
 
     [Test]
-    public void IsRevoked_ReturnsFalseForFreshToken()
+    public async Task IsRevoked_ReturnsFalseForFreshToken()
     {
         var token = _service.GenerateToken(1, "alice");
 
-        _service.IsRevoked(token).Should().BeFalse();
+        (await _service.IsRevokedAsync(token)).Should().BeFalse();
     }
 
     [Test]
-    public void RevokeToken_CausesIsRevokedToReturnTrue()
+    public async Task RevokeToken_CausesIsRevokedToReturnTrue()
     {
         var token = _service.GenerateToken(1, "alice");
 
-        _service.RevokeToken(token);
+        await _service.RevokeTokenAsync(token);
 
-        _service.IsRevoked(token).Should().BeTrue();
+        (await _service.IsRevokedAsync(token)).Should().BeTrue();
     }
 
     [Test]
-    public void RevokeToken_DoesNotAffectOtherTokens()
+    public async Task RevokeToken_DoesNotAffectOtherTokens()
     {
         var token1 = _service.GenerateToken(1, "alice");
         var token2 = _service.GenerateToken(2, "bob");
 
-        _service.RevokeToken(token1);
+        await _service.RevokeTokenAsync(token1);
 
-        _service.IsRevoked(token2).Should().BeFalse();
+        (await _service.IsRevokedAsync(token2)).Should().BeFalse();
     }
 
     [Test]
-    public void RevokeToken_CalledTwiceWithSameToken_DoesNotThrow()
+    public async Task RevokeToken_CalledTwiceWithSameToken_DoesNotThrow()
     {
         var token = _service.GenerateToken(1, "alice");
 
-        var act = () =>
+        var act = async () =>
         {
-            _service.RevokeToken(token);
-            _service.RevokeToken(token);
+            await _service.RevokeTokenAsync(token);
+            await _service.RevokeTokenAsync(token);
         };
 
-        act.Should().NotThrow();
+        await act.Should().NotThrowAsync();
     }
 
     [Test]
-    public void IsRevoked_ReturnsFalseForUnknownToken()
+    public async Task IsRevoked_ReturnsFalseForUnknownToken()
     {
-        _service.IsRevoked("unknown.token.value").Should().BeFalse();
+        (await _service.IsRevokedAsync("unknown.token.value")).Should().BeFalse();
     }
 }

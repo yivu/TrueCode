@@ -1,42 +1,7 @@
-## Промежуточные файлы сборки .NET
+## Build output
 bin/
 obj/
 
 ## Visual Studio
 .vs/
 *.user
-*.suo
-*.userosscache
-*.sln.docstates
-
-## Rider
-.idea/
-*.sln.iml
-
-## NuGet
-*.nupkg
-*.snupkg
-packages/
-!**/packages/build/
-project.lock.json
-project.fragment.lock.json
-artifacts/
-
-## Публикация
-**/publish/
-**/out/
-
-## OS
-Thumbs.db
-.DS_Store
-
-## Переменные окружения (секреты)
-.env
-.env.*
-!.env.example
-
-## Docker
-docker-compose.override.yml
-
-## Логи
-*.log

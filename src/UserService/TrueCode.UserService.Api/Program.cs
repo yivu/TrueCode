@@ -3,8 +3,8 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using TrueCode.Shared.Settings;
 using TrueCode.UserService.Application.Commands;
+using TrueCode.UserService.Domain.Interfaces;
 using TrueCode.UserService.Infrastructure;
-using TrueCode.UserService.Infrastructure.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -27,14 +27,13 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         };
         opts.Events = new JwtBearerEvents
         {
-            OnTokenValidated = ctx =>
-            {
-                var tokenService = ctx.HttpContext.RequestServices.GetRequiredService<JwtTokenService>();
-                var raw = ctx.HttpContext.Request.Headers.Authorization.ToString().Replace("Bearer ", "");
-                if (tokenService.IsRevoked(raw))
-                    ctx.Fail("Token has been revoked.");
-                return Task.CompletedTask;
-            }
+            OnTokenValidated = async ctx =>
+                    {
+                        var tokenService = ctx.HttpContext.RequestServices.GetRequiredService<IJwtTokenService>();
+                        var raw = ctx.HttpContext.Request.Headers.Authorization.ToString().Replace("Bearer ", "");
+                        if (await tokenService.IsRevokedAsync(raw, ctx.HttpContext.RequestAborted))
+                            ctx.Fail("Token has been revoked.");
+                    }
         };
     });
 

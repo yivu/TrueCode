@@ -19,8 +19,10 @@ public class LogoutCommandHandlerTests
     [Test]
     public async Task WhenLogout_ThenTokenIsRevoked()
     {
+        _jwt.Setup(j => j.RevokeTokenAsync("my-token", default)).Returns(Task.CompletedTask);
+
         await _handler.Handle(new LogoutCommand("my-token"), default);
 
-        _jwt.Verify(j => j.RevokeToken("my-token"), Times.Once);
+        _jwt.Verify(j => j.RevokeTokenAsync("my-token", default), Times.Once);
     }
 }
